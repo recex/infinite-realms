@@ -9,7 +9,7 @@ RPG de fantasia para Minecraft **Forge 1.20.1** (Java 17): magias, espadas lend�
 | # | Etapa | Estado |
 |---|-------|--------|
 | 1 | Fundação: build, 8 raridades, catálogo completo (28 magias, 34 espadas, 11 auras, 8 chefes, 11 dimensões, armaduras), testes de fidelidade e de cor | **feita e testada** |
-| 2 | Progressão: nível, XP, spins, salvo no jogador | pendente |
+| 2 | Progressão: nível, XP, spins, salvo no jogador, comandos `/ir` | **feita e testada** (lógica e NBT); comandos só compilados |
 | 3 | Motor de magias jogáveis: cast, recarga, dano, efeitos (começando pelas 5 comuns) | pendente |
 | 4 | Espadas e armaduras (itens, modelos, habilidades) | pendente |
 | 5 | Auras | pendente |
@@ -17,6 +17,14 @@ RPG de fantasia para Minecraft **Forge 1.20.1** (Java 17): magias, espadas lend�
 | 7 | Dimensões e portais | pendente |
 | 8 | Interface (menus de magias, espadas, status, spins...) | pendente |
 | 9 | Documentação final e balanceamento | pendente |
+
+## Etapa 2: progressão
+
+- **Curva de XP** (nível 1 a 100), spins por nível (+2 de bônus a cada 10 níveis), 3 spins iniciais.
+- **Sorteio por raridade:** cada magia fica mais rara a cada degrau (Comum ~12% por spin, Supremo Divino ~0,024%). Um teste pegou uma inversão no meu primeiro desenho (uma magia Celestial saía tão fácil quanto uma Mítica) e o sorteio foi corrigido. Repetida vira XP.
+- **Salvo no jogador** (NBT persistente), sobrevive a morte e a relogar. Dado corrompido, antigo ou com magia removida não quebra o carregamento.
+- **Comandos:** `/ir info`, `/ir spin`, `/ir equip <magia>` (todos); `/ir xp`, `/ir spins`, `/ir unlock`, `/ir reset` (operador).
+- **Honestidade:** a lógica e a gravação NBT têm teste automático (48 testes no total). Os **comandos só foram compilados**, não rodados no Minecraft. Magias Supremo Divino praticamente não saem de spin (1 em ~2.000): devem vir de chefes e missões, que ainda não existem.
 
 ## O que a etapa 1 entrega (e o que NÃO entrega)
 
